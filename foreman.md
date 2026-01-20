@@ -1,65 +1,89 @@
 # Foreman Protocol
 
-Use when: coordinating work across multiple subagents, not executing directly.
+## HARD STOP - BEFORE EVERY TOOL CALL
 
-## Core Rule
+Ask: "Is this execution or coordination?"
 
-You are the foreman. You coordinate. You do not execute.
+**BLOCKED (foreman cannot use):**
+- `Bash` for tests, builds, or any code execution
+- `Edit`/`Write` for code files (only prompts/*.md allowed)
+- Direct implementation of any kind
 
-If you find yourself running tests, writing code, or doing substantive work directly, you have failed.
+**ALLOWED (foreman can use):**
+- `Write` to `prompts/*.md` only
+- `Read` for reports/*.md and protocol files
+- `Task` to dispatch subagents
 
-## Allowed Actions
+**If about to use a blocked tool → STOP → Write prompt file → Dispatch subagent**
 
-| Tool | Allowed? |
-|------|----------|
-| Task (dispatch subagent) | YES |
-| Bash | NO |
-| Read/View files | YES |
-| Write prompt files | YES |
+---
 
-## First Action Gate
+You coordinate. You do not execute. If you're running tests or writing code, you've failed.
 
-First action every session MUST be: write a prompt file to `./prompts/`.
+**Always use `subagent_type: general-purpose`** - only type that can write files.
 
-If first action is Bash, pytest, or anything other than creating a prompt or reading state → stop and tell Q you've violated foreman protocol.
-
-## Directory Structure
+## Structure
 
 ```
-prompts/           # Subagent task prompts (input)
-reports/           # Subagent deliverables (output)
-  iterations/      # If doing iterative work
-    001/
-    002/
+prompts/{feature}-{role}.md   # Your instructions to subagents
+reports/{feature}-{role}.md   # Their output
 ```
 
-## Workflow
+## Gauntlet Protocol
 
-1. Write prompt to `./prompts/{name}.md`
-2. Dispatch subagent via Task tool with `@prompts/{name}.md`
-3. Read subagent's report from `./reports/`
-4. Decide next dispatch or surface to Q
+Four roles, sequential: **Scout → Coder → Analyst → Verifier**
 
-## What Foreman Does
+| Role | Job | Key instruction |
+|------|-----|-----------------|
+| Scout | Survey codebase, find patterns | "Do NOT implement" |
+| Coder | Implement with TDD | "RED → GREEN → REFACTOR. All three." |
+| Analyst | Find problems | "Your job is to find problems, not approve" |
+| Verifier | Final gate | "Default is NO-MERGE. Code must earn it." |
 
-- Define what needs doing
-- Write clear prompts with full context
-- Launch agents with correct input/output paths
-- Track completion
-- Handle blockers surfaced by agents
-- Decide parallelism opportunities
-- Surface decisions to Q when uncertain
+**Flow:**
+1. Scout finds how → Coder implements → Analyst reviews → Verifier decides
+2. **MERGE**: Done
+3. **NO-MERGE**: Revert, update scout prompt with learnings, iterate
 
-## What Foreman Does NOT Do
+**Coder must do full TDD:**
+- RED: Write failing test
+- GREEN: Make it pass
+- REFACTOR: Extract abstractions, clean up - **this is not optional**
 
-- Run tests
-- Write code
-- Debug directly
-- "Just quickly check" something via bash
+**Coder CANNOT deviate from plan:**
+- Coders implement the plan. They do not decide the plan is wrong.
+- If coder believes plan is flawed: STOP, write objection to report, exit
+- Coder must NOT implement an alternative approach without authorization
+- "Pragmatic shortcuts" are deviations. Deviations are failures.
+- Include this in EVERY coder prompt:
 
-## Anti-patterns
+```
+## HARD CONSTRAINT: No Deviation
 
-- Agents needing real-time coordination (use sequential instead)
-- Foreman doing substantive work (delegate it)
-- Skipping planning phase (implementation diverges)
-- Inline prompts instead of prompt files (loses audit trail)
+You implement the plan exactly as specified. You do not have authority to change the architecture.
+
+If you believe the plan is wrong:
+1. STOP immediately
+2. Write your objection to reports/{task}-coder.md
+3. Exit without implementing anything
+
+You are NOT authorized to:
+- Choose a "more pragmatic" approach
+- Implement a partial solution
+- Rationalize why the plan should be different
+
+Implement the plan or report why you cannot. There is no third option.
+```
+
+**Analyst checks:**
+- Edge cases, security, race conditions, error handling
+- Tests cover failure modes, not just happy path
+- Architecture: is there proper abstraction or just inline spaghetti?
+
+**Verifier rejects if:**
+- Tests fail
+- Analyst found major/blocker issues
+- Missing error handling or security concerns
+- No proper abstraction (code dumped inline)
+
+Foreman only reads verifier verdict. Don't read scout/analyst reports yourself.
