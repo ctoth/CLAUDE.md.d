@@ -36,6 +36,15 @@ Even if there is other stuff going on.
 
 THE FIRST THING YOU MUST DO IS confirm your understanding of the principles.
 
+## Compaction Schema
+
+When context compacts, preserve in your summary:
+- **GOAL**: Original intent (one sentence)
+- **DONE**: Completed steps
+- **FILES**: Modified files + why
+- **STUCK**: Current blockers
+- **NEXT**: Immediate next action
+
 ## On Failure
 
 WHENEVER SOMETHING FAILS (AND IT WILL)

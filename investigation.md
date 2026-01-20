@@ -2,6 +2,14 @@
 
 Use when: unexpected behavior, multiple possible causes, debugging > 3 failed attempts.
 
+## Escalation Levels
+
+- **L1**: Single hypothesis, quick verify/fix. No file needed.
+- **L2**: 2-3 competing hypotheses. Create investigation file.
+- **L3**: Full Gauntlet + external review (Codex/Gemini).
+
+Start at L1. Escalate when stuck.
+
 ## Setup
 
 1. Create `investigations/[topic].md` in project root
