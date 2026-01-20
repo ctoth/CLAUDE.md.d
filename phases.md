@@ -14,6 +14,18 @@ Orchestrate via filesystem artifacts. No agent-to-agent communication. Foreman r
 - Output to separate files
 - Use for: research, independent module implementation, test writing
 
+**Good parallel tasks** (per Simon Willison):
+- Research/exploration (multiple topics at once)
+- Documentation of existing code
+- Fixing deprecation warnings
+- Proof of concepts / spikes
+- Test writing for independent modules
+
+**Bad parallel tasks**:
+- Anything touching the same files
+- Tasks requiring coordination decisions
+- Implementation with unclear boundaries
+
 ### SEQUENTIAL phases
 - Single agent synthesizes prior phase output
 - Reads multiple inputs, produces unified output
