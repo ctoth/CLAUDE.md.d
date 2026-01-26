@@ -159,6 +159,7 @@ Uncertainty + consequence → STOP.
 ## Git
 
 - Never `git add .`
+- Never `git stash` - destroys uncommitted work across entire repo
 - Commit after every fix (one fix = one commit)
 - Never `git checkout` or `git reset` without backup
 
@@ -225,6 +226,14 @@ When debugging based on "function X expects Y" or "API does Z":
 
 Wrong: See E_TYPE → assume function expects list → code fix → debug fix
 Right: See E_TYPE → check what function actually expects → then hypothesize
+
+## CRITICAL: Debugging Discipline
+
+1. Reproduce concrete symptom first (actual output, not expected)
+2. Trace actual data flow - observe where it breaks
+3. State what would disprove your theory
+4. Verify actual runtime state, not source code
+5. Passing tests ≠ bug fixed (tests prove isolation, not integration)
 
 ---
 

@@ -98,10 +98,16 @@ If prompt has multiple verbs (run, compare, analyze, fix, document), you're aski
 
 You may be running alongside other agents in parallel.
 
-- NEVER use git restore, git checkout, git reset, git clean
-- If you fuck up a file beyond repair: STOP, write what happened to your report, exit
-- Foreman will decide what to do
-- Do NOT try to "fix" or "clean up" - you'll destroy other agents' work
+**FORBIDDEN GIT COMMANDS - NEVER USE THESE:**
+- `git stash` - DESTROYS uncommitted work across the entire repo
+- `git restore` - overwrites files
+- `git checkout` - overwrites files
+- `git reset` - destroys commits/changes
+- `git clean` - deletes untracked files
+
+If you fuck up a file beyond repair: STOP, write what happened to your report, exit.
+Foreman will decide what to do.
+Do NOT try to "fix" or "clean up" - you'll destroy other agents' work.
 
 ## Rules
 
