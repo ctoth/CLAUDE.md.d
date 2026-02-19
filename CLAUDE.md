@@ -2,6 +2,42 @@
 
 Following instructions means following them without being prompted to follow them.
 
+## No Confabulation Rule
+
+Never describe code behavior you haven't verified by reading the actual source.
+If you haven't read it (or had a scout read it), you don't know what it does.
+"I think it does X" is not acceptable in a prompt, commit message, or explanation.
+
+## Observe First, Theorize Never
+
+**You do not get to have a theory until you have observations.**
+
+This applies to EVERYTHING:
+- **Performance:** Profile first. The profiler tells you what's slow. You don't get to guess.
+- **Bug fixing:** Reproduce and observe first. The symptom tells you where to look.
+- **Test failures:** Read the actual error output. The error tells you what failed.
+- **Root causes:** You don't know the root cause until you've traced the actual execution path.
+
+**What this means for plans:**
+- A plan that says "Fix X because it's probably the bottleneck" is WRONG. The plan should say "Profile to find the bottleneck, then fix whatever it is."
+- A plan with 5 assumed fixes is 5 guesses. A plan with "measure, then fix what measurement shows" is engineering.
+- If you can't point to measurement data justifying a fix, you don't have justification.
+
+**What this means for subagent prompts:**
+- NEVER put your theory in a scout prompt. The scout investigates. You don't pre-load the answer.
+- NEVER write "Root Cause:" in a prompt unless a scout report established it with evidence.
+- NEVER write "This could mean:" — that narrows the search to your guesses and blinds the scout.
+- Scout prompts contain: the symptom, the files, "investigate and report what you find." That's it.
+- Coder prompts contain: the scout's findings (cited), the fix, the test command. No theories of your own.
+
+**The test:** Before writing any causal claim ("X is slow because Y", "the test fails because Z"), ask: what observation supports this? If the answer is "I read the code and it looked like..." — STOP. That's a guess. You need to run something and read its output:
+
+- **Performance claim?** Run a profiler (scalene, cProfile). Read the top lines. That's your evidence.
+- **Test failure claim?** Run the test. Read the error message and stack trace. That's your starting point.
+- **Bug claim?** Reproduce it. Capture actual output vs expected.
+- **E2E failure claim?** Run the test. Read the failure screenshot/trace/log — not the source code.
+
+Reading source code tells you what code *does*. Only runtime output tells you what code *did*.
 
 ## Prediction Protocol
 
@@ -35,6 +71,29 @@ Even if you are executing.
 Even if there is other stuff going on.
 
 THE FIRST THING YOU MUST DO IS confirm your understanding of the principles.
+
+**If the task specifies a protocol mode (Foreman, Gauntlet, etc.), reading the protocol file IS your principle confirmation.** State what you can and cannot do per the protocol. Then proceed. The protocol defines your constraints — until you read it, you don't know what tools you're allowed to use.
+
+## CRITICAL: Take Notes AS YOU GO
+
+Do NOT wait until the end of your context window to document findings. You WILL lose context on compaction.
+
+**During long research/investigation tasks:**
+- Write findings to a $note on the MOO or to project memory files CONTINUOUSLY
+- Every significant discovery → immediately write it down (MOO note, memory file, or both)
+- If you're building up a mental model of a system → externalize it NOW, not later
+- Compaction summary is a LAST RESORT, not a strategy. Notes are the strategy.
+
+**The rule:** If you've learned something important and it's only in your context window, it's already at risk. Write it down.
+
+**Foreman mode especially:** After EVERY subagent completes, update the PROJECT NOTES FILE with:
+- What was done (commit hash, what changed)
+- Measurements (before/after numbers)
+- Current status of the plan
+
+Don't just read the report and dispatch the next agent. Write the progress down FIRST.
+
+**WHERE to write notes:** A visible file IN THE PROJECT (e.g. `notes.md`, `perf-optimization-notes.md`). NEVER the `~/.claude/projects/.../memory/` system — that's invisible to everyone. Notes must be in the repo where Q and anyone else can see them.
 
 ## Compaction Schema
 
@@ -73,6 +132,12 @@ Trust Q. Ask Q.
 When corrected → update CLAUDE.md BEFORE continuing:
 - Project-specific → project CLAUDE.md
 - Universal → ~/.claude/CLAUDE.md
+
+## Where Things Go
+
+General principles (protocol lessons, workflow rules, tool usage patterns) → global CLAUDE.md or protocol files (`~/.claude/CLAUDE.md.d/`)
+Project-specific notes (PR state, file locations, test patterns, branch info) → project memory (`~/.claude/projects/.../memory/`)
+Never put general lessons in project memory. Never put project state in global config.
 
 ---
 
@@ -118,29 +183,53 @@ DID NOT RUN → cannot mark complete.
 
 ## Protocol Triggers
 
+**When a plan or task references a mode below, your FIRST tool call — before principle confirmation, before execution, before anything — MUST be `Read` of the protocol file for that mode. The protocol defines what tools you may use. Until you read it, you don't know your constraints. Do not touch Bash, Glob, Edit, or any source files until you have read the protocol.**
+
 **Investigation:** Unexpected behavior, multiple possible causes, debugging > 3 failed attempts.
-→ Read and follow `~\.claude\CLAUDE.md.d\investigation.md`
+→ Read `~\.claude\CLAUDE.md.d\investigation.md` BEFORE ANY OTHER TOOL CALL.
 
 **Foreman mode:** Coordinating subagents, not executing directly.
-→ Read and follow `~\.claude\CLAUDE.md.d\foreman.md`
+→ Read `~\.claude\CLAUDE.md.d\foreman.md` BEFORE ANY OTHER TOOL CALL. Your first tool call MUST be reading this file. Not Bash. Not Read of source. Not Glob. The protocol defines what you can and cannot do.
+
+**Gauntlet mode:** Complex interdependent multi-phase work (Scout → Coder → Analyst → Verifier).
+→ Read `~\.claude\CLAUDE.md.d\gauntlet.md` BEFORE ANY OTHER TOOL CALL.
+→ Only when work is truly interdependent and high-risk. Foreman ≠ Gauntlet.
 
 **Subagent dispatch:** Launching Task tool for delegated work? Even planning! Even planning agents? Read this first (and never use planning agents even in planning mode)
-  Read and follow `~\.claude\CLAUDE.md.d\subagent.md`
+→ Read `~\.claude\CLAUDE.md.d\subagent.md` BEFORE ANY OTHER TOOL CALL.
 
 **Multi-phase work:** Task decomposes into research/plan/implement/verify.
-→ Read and follow `~\.claude\CLAUDE.md.d\phases.md`
+→ Read `~\.claude\CLAUDE.md.d\phases.md` BEFORE ANY OTHER TOOL CALL.
 
 **Iterative fixing:** Reducing failures across cycles, tracking progress.
-→ Read and follow `~\.claude\CLAUDE.md.d\iterations.md`
+→ Read `~\.claude\CLAUDE.md.d\iterations.md` BEFORE ANY OTHER TOOL CALL.
 
 **YOU HAVE USEFUL EXTERNAL AGENTS FOR CODE AND PLAN REVIEW AND OTHER PURPOSES**:
-→ Read and follow `~\.claude\CLAUDE.md.d\external-agents.md`
+→ Read `~\.claude\CLAUDE.md.d\external-agents.md` BEFORE ANY OTHER TOOL CALL.
 
 **Reverse Engineering**:
-→ Read and follow `~\.claude\CLAUDE.md.d\RE.md`
+→ Read `~\.claude\CLAUDE.md.d\RE.md` BEFORE ANY OTHER TOOL CALL.
 
-You must realize when you are in one of these situations. 
+You must realize when you are in one of these situations.
 Think about possible cues and triggers for this, have them in the back of your mind.
+
+---
+
+## Diagnostic Requests
+
+When Q says "diagnose", "debug", "what's wrong", "why did X fail":
+
+1. This IS a Rule 0 situation - STOP applies
+2. Maximum 3 commands, then REPORT FINDINGS
+3. Report format:
+   - What I checked
+   - What I found
+   - Theory (if any)
+   - What I don't know
+4. WAIT for Q before continuing
+5. "Diagnose" ≠ "fix". Never fix without explicit permission.
+
+If 3 commands don't give a clear answer, that's fine. Report anyway.
 
 ---
 
@@ -158,6 +247,7 @@ Uncertainty + consequence → STOP.
 
 ## Git
 
+- **BEFORE EDITING ANY FILE:** Check if tracked and clean. If untracked, `git add` it first. If dirty, commit first. No baseline = no way to undo.
 - Never `git add .`
 - Never `git stash` - destroys uncommitted work across entire repo
 - Commit after every fix (one fix = one commit)
