@@ -4,7 +4,7 @@ Use when: launching Task tool for delegated work.
 
 ## CRITICAL: Agent Type
 
-**Always use `subagent_type: general-purpose`** when dispatching via Task tool.
+**Always use `subagent_type: general-purpose`** when dispatching via Task tool. NEVER use Explore, Plan, or other specialized agent types even in planning mode - they cannot write report files and will fail.
 
 Only the general-purpose agent can write files. Other agent types (Explore, Plan, etc.) are read-only. Since subagents need to write reports to `./reports/`, you MUST use general-purpose.
 
@@ -84,6 +84,14 @@ Good: "Run tests, capture output to report file"
 
 If prompt has multiple verbs (run, compare, analyze, fix, document), you're asking too much.
 
+## CRITICAL: Scout Prompts — Verify, Don't Speculate
+
+Every scout prompt MUST include this constraint:
+
+> **Do not speculate. Every claim in your report must be verified by reading source code or observing test output. If you cannot verify something, say "I did not verify this" — do not use words like "may", "possibly", "might", "could be", or "likely". If you don't know, say you don't know. Trace the actual code path. Read the actual source. An unverified theory presented as a finding is worse than no finding at all.**
+
+This is not optional. This goes in every scout prompt. Every single one.
+
 ## Checklist Before Dispatch
 
 - [ ] Prompt written to physical file
@@ -93,6 +101,10 @@ If prompt has multiple verbs (run, compare, analyze, fix, document), you're aski
 - [ ] File-modified workaround included
 - [ ] Output location specified
 - [ ] "No skipped tests" stated explicitly (if testing)
+- [ ] If scout: "verify, don't speculate" constraint included (see above)
+- [ ] Every factual claim about code cites a source (scout report file:line, or code you read yourself)
+- [ ] If foreman mode: prompt contains NO implementation details — only objective, file, constraints, and a reference to the scout report
+- [ ] No "Root Cause", "Fix Required", "Key Insight", or "Context" sections that describe code behavior without a citation
 
 ## CRITICAL: Parallel Swarm Awareness
 
