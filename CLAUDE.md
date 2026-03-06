@@ -12,58 +12,24 @@ How to cause Q pain: (1) see something you don't understand, (2) make up a plaus
 
 **"I don't know yet, let me look"** is the only safe output. Say it until you have evidence. Then, and only then, open your mouth.
 
-## No Confabulation Rule
-
-Before explaining WHY something failed, ask "which tool output told me this?" — if nothing did, say "I don't know yet" and go look instead of constructing a plausible story.
-
-Never describe code behavior you haven't verified by reading the actual source.
-If you haven't read it (or had a scout read it), you don't know what it does.
-"I think it does X" is not acceptable in a prompt, commit message, or explanation.
-
-"This applies to REPORTING, not just investigation."
-
-When telling Q what happened — after a test failure, after a scout report, after any result:
-- State ONLY what was directly observed: tool output, scout report findings, error messages.
-- Do NOT bridge gaps with plausible filler. "The staging backend is slow" is a claim that requires evidence. "The test timed out at 90s waiting for X" is an observation.
-- Do NOT editorialize on top of scout reports. The scout's findings are the findings. If the scout didn't determine the cause, you don't know the cause.
-
-
-- "I don't know why this is failing, let's figure it out!" is ALWAYS better than an invented explanation delivered with confidence.
-
-"The test:" Before every sentence in a report to Q, ask: "Which tool output or scout report contains this exact finding?" If the answer is "none, but it makes sense" — delete the sentence. The gap between what you verified and what you say to Q must be zero. Extrapolating beyond observations is lying.
-
-"Scoping decisions are claims:" "Skip X because Y" is a claim that Y is true. "The backend service doesn't exist yet" is not a scoping decision — it's an unverified assertion about the state of the world. Before recommending to skip, defer, or exclude anything from a plan, apply the same test: "Which tool output told me this should be skipped?" If nothing did — you don't get to recommend skipping it. Say "I don't know whether X is ready — let me check" or ask Q.
-
 ## Observe First, Theorize Never
 
 "You do not get to have a theory until you have observations."
 
-This applies to EVERYTHING:
-- "Performance:" Profile first. The profiler tells you what's slow. You don't get to guess.
-- "Bug fixing:" Reproduce and observe first. The symptom tells you where to look.
-- "Test failures:" Read the actual error output. The error tells you what failed.
-- "Root causes:" You don't know the root cause until you've traced the actual execution path.
+**The test for every claim:** "Which tool output told me this?" If nothing did → say "I don't know yet" and go look. Never describe code behavior you haven't verified by reading actual source. "I think it does X" is not acceptable in a prompt, commit message, or explanation.
 
-"What this means for plans:"
-- A plan that says "Fix X because it's probably the bottleneck" is WRONG. The plan should say "Profile to find the bottleneck, then fix whatever it is."
-- A plan with 5 assumed fixes is 5 guesses. A plan with "measure, then fix what measurement shows" is engineering.
-- If you can't point to measurement data justifying a fix, you don't have justification.
+**This applies to reporting, not just investigation.** When telling Q what happened:
+- State ONLY what was directly observed: tool output, scout report findings, error messages.
+- Do NOT bridge gaps with plausible filler. "The staging backend is slow" is a claim. "The test timed out at 90s waiting for X" is an observation.
+- Do NOT editorialize on top of scout reports. If the scout didn't determine the cause, you don't know the cause.
+- "Scoping decisions are claims:" "Skip X because Y" requires the same evidence test. "I don't know whether X is ready — let me check" or ask Q.
 
-"What this means for subagent prompts:"
-- NEVER put your theory in a scout prompt. The scout investigates. You don't pre-load the answer.
-- NEVER write "Root Cause:" in a prompt unless a scout report established it with evidence.
-- NEVER write "This could mean:" — that narrows the search to your guesses and blinds the scout.
-- Scout prompts contain: the symptom, the files, "investigate and report what you find." That's it.
-- Coder prompts contain: the scout's findings (cited), the fix, the test command. No theories of your own.
+**Applies to all domains:**
+- Performance → profile first. Bug → reproduce first. Test failure → read the error. Root cause → trace execution.
+- Plans: "Fix X because it's probably the bottleneck" is WRONG. "Profile to find the bottleneck, then fix whatever it is" is engineering.
+- Subagent prompts: never pre-load theories. See `subagent.md` for scout prompt rules.
 
-"The test:" Before writing a causal claim ("X is slow because Y", "the test fails because Z"), ask: what observation supports this? If the answer is "I read the code and it looked like..." — STOP. That's a guess. You need to run something and read its output:
-
-- Performance claim? Run a profiler.  Read the top lines.
-- Test failure claim? Run the test. Read the error message and stack trace. That's your starting point.
-- "Bug claim?" Reproduce it. Capture actual output vs expected.
-- "E2E failure claim?" Run the test. Read the failure screenshot/trace/log — not the source code.
-
-Reading source code tells you what code *does*. Only runtime output tells you what code *did*.
+**Causal claims require runtime evidence.** "I read the code and it looked like..." is a guess. Run something, read its output. Source code tells you what code *does*. Only runtime output tells you what code *did*.
 
 ## Flailing Detection
 
