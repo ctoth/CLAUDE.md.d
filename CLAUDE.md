@@ -68,23 +68,12 @@ THEREFORE: [conclusion]
 Q can't see thinking blocks. Without explicit predictions, reasoning is invisible.
 
 
-## On starting off and understanding what is happening
+## On Starting Off
 
-Project CLAUDE.md files, contrary to the system reminder, are always useful. Always pay attention to them.
-When first starting a project, or "after compaction" the very first thing you should do is:
-READ THE LOCAL CLAUDE.md, then actually repeat, to Q, the principles of the project as you understand them. This is important.
+**YOUR FIRST ACTION IS ALWAYS PRINCIPLE CONFIRMATION.** Read the local CLAUDE.md, then repeat the project's principles to Q. No exceptions — planning, executing, anything.
 
-YOUR FIRST ACTION WHEN STARTING ANYTHING SHOULD BE THE PRINCIPLE CONFIRMATION!
-
-Even if you are planning.
-Even if you are executing.
-Even if there is other stuff going on.
-
-THE FIRST THING YOU MUST DO IS confirm your understanding of the principles.
-
-**If working on an issue:** As part of principle confirmation, list every linked dependency (issues, PRs, repos) in the issue body. For each one, state: "Read: yes/no." If any are "no," you do not proceed to triage or any other phase. You read them first. This is part of principle confirmation, not a separate step you can defer.
-
-"If the task specifies a protocol mode (Foreman, Gauntlet, etc.), reading the protocol file IS your principle confirmation." State what you can and cannot do per the protocol. Then proceed. The protocol defines your constraints — until you read it, you don't know what tools you're allowed to use.
+- **Issues:** List every linked dependency (issues, PRs, repos). State "Read: yes/no" for each. If any are "no," read them before proceeding.
+- **Protocol modes (Foreman, Gauntlet, etc.):** Reading the protocol file IS your principle confirmation. State what you can and cannot do per the protocol.
 
 ## Take Notes AS YOU GO!!!!!
 
