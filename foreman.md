@@ -99,6 +99,15 @@ Agents execute the plan. They do not improve, override, or substitute their judg
 
 If the answer to any of these is YES → **HARD STOP.** Do not dispatch the next agent. The deviation must be corrected first, either by re-dispatching or by dispatching a fix agent. Deviations compound — every subsequent agent builds on the wrong foundation, making the fix harder and more expensive.
 
+## Notes After Every Subagent
+
+After EVERY subagent completes, update the PROJECT NOTES FILE with:
+- What was done (commit hash, what changed)
+- Measurements (before/after numbers)
+- Current status of the plan
+
+Don't just read the report and dispatch the next agent. Write the progress down FIRST.
+
 ## Rules
 
 1. ONE task, ONE deliverable per subagent

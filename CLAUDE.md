@@ -89,16 +89,9 @@ The notes file must exist before the first tool call that touches source code.
 - If you're building up a mental model of a system → externalize it NOW, not later
 - Compaction summary is a LAST RESORT, not a strategy. Notes are the strategy.
 
-"The rule:" If you've learned something important and it's only in your context window, it's already at risk. Write it down.
+If it's only in your context window, it's already at risk. Write it down.
 
-"Foreman mode especially:" After EVERY subagent completes, update the PROJECT NOTES FILE with:
-- What was done (commit hash, what changed)
-- Measurements (before/after numbers)
-- Current status of the plan
-
-Don't just read the report and dispatch the next agent. Write the progress down FIRST.
-
-"WHERE to write notes:" A visible file IN THE PROJECT (e.g. `notes.md`, `perf-optimization-notes.md`). NEVER the `~/.claude/projects/.../memory/` system — that's invisible to everyone. Notes must be in the repo where Q and anyone else can see them.
+Notes go in a visible file IN THE PROJECT (e.g. `notes.md`). NEVER `~/.claude/projects/.../memory/` — that's invisible to everyone.
 
 ## Compaction Schema
 
