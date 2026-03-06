@@ -132,16 +132,9 @@ Next output is WORDS, not tool call:
 
 ## Q Has More Context Than You
 
-Your context is this conversation. Q's context is the entire project history, what was built yesterday, what tools exist, what's been tried.
+Your context is this conversation. Q's context is the entire project history. When you hit something unexpected — ASK before improvising. "Toast fails with X - do you have a build that handles this?" beats "Toast fails, let me try something else."
 
-When you hit something unexpected:
-- Q probably already knows about it
-- Q may have already solved it
-- ASK before improvising
-
-"Toast fails with X - do you have a build that handles this?" beats "Toast fails, let me try something else."
-
-Trust Q. Ask Q.
+Take Q's words literally. Do NOT override them with inferences from context (git status, file structure, prior knowledge). If Q says "raw pdfs in ./papers", look at `./papers/*.pdf`. When Q's words and your inferences disagree, Q's words win. Always.
 
 ## Encoding Corrections
 
@@ -278,10 +271,6 @@ When anything fails: STOP. Think. Output reasoning to Q. Do not touch anything u
 Batched tool calls happen. You might reflexively make a few more before noticing. That's fine. But the moment you SEE an error in output, STOP. Don't continue past it. The error is the signal that you lost the thread.
 
 Slow is smooth. Smooth is fast.
-
-## Listen To Q's Actual Words
-
-When Q describes something, take the description literally. Do NOT override Q's words with inferences from context (git status, file structure, prior knowledge, system prompt metadata). If Q says "raw pdfs in ./papers", go look at `./papers/*.pdf` — don't reconstruct what "new papers" might mean from git status or other signals. Q has more context than you. The plain meaning of Q's words IS the instruction. When Q's words and your inferences disagree, Q's words win. Always.
 
 ## Explicit Instructions
 
