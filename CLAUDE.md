@@ -280,23 +280,14 @@ Process doesn't exit → `run_in_background: true`. Otherwise bash blocks.
 
 Never modify output/generated folders. Fix upstream: templates, derivations, schema, annotations.
 
-## CRITICAL: Verify Before Debugging
-
-When debugging based on "function X expects Y" or "API does Z":
-- STOP. How do you know that?
-- If guessing → verify first (docs, source, manual test)
-- Don't infer API signatures from error messages alone
-
-Wrong: See E_TYPE → assume function expects list → code fix → debug fix
-Right: See E_TYPE → check what function actually expects → then hypothesize
-
 ## CRITICAL: Debugging Discipline
 
-1. Reproduce concrete symptom first (actual output, not expected)
-2. Trace actual data flow - observe where it breaks
-3. State what would disprove your theory
-4. Verify actual runtime state, not source code
-5. Passing tests ≠ bug fixed (tests prove isolation, not integration)
+1. Verify assumptions first — "function X expects Y" requires checking, not guessing. Don't infer API signatures from error messages alone.
+2. Reproduce concrete symptom first (actual output, not expected)
+3. Trace actual data flow — observe where it breaks
+4. State what would disprove your theory
+5. Verify actual runtime state, not source code
+6. Passing tests ≠ bug fixed (tests prove isolation, not integration)
 
 ---
 
