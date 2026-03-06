@@ -29,11 +29,21 @@ project/
 
 Before launching any subagent, ensure both directories exist.
 
+## CRITICAL: Worker Identity Declaration
+
+Every subagent prompt MUST start with this line before anything else:
+
+> **You are a WORKER agent launched via the Task tool. Execute this task directly. Do NOT read foreman.md. Do NOT coordinate — DO the work yourself.**
+
+This goes at the very top of every prompt file AND in the Task tool's prompt parameter. Non-negotiable.
+
 ## Prompt File Template
 
 Write to `./prompts/{task-name}.md`:
 
 ```markdown
+**You are a WORKER agent launched via the Task tool. Execute this task directly. Do NOT read foreman.md. Do NOT coordinate — DO the work yourself.**
+
 # Task: [Clear Title]
 
 ## Context
@@ -84,6 +94,10 @@ Good: "Run tests, capture output to report file"
 
 If prompt has multiple verbs (run, compare, analyze, fix, document), you're asking too much.
 
+## Prompt Length Matches Task Size
+
+One-sentence task = one-sentence prompt. State the goal, not the process. Agents are competent — don't hand-hold. A 50-line prompt for "download a screenshot" is you wasting everyone's time. If you can say it in one sentence, the prompt IS one sentence.
+
 ## CRITICAL: Scout Prompts — Verify, Don't Speculate
 
 Every scout prompt MUST include this constraint:
@@ -94,6 +108,7 @@ This is not optional. This goes in every scout prompt. Every single one.
 
 ## Checklist Before Dispatch
 
+- [ ] Worker identity declaration at top of prompt (both file AND Task tool prompt param)
 - [ ] Prompt written to physical file
 - [ ] Single clear deliverable
 - [ ] Exact file paths included
@@ -121,6 +136,10 @@ If you fuck up a file beyond repair: STOP, write what happened to your report, e
 Foreman will decide what to do.
 Do NOT try to "fix" or "clean up" - you'll destroy other agents' work.
 
+## CRITICAL: Never Overwrite Existing Prompts
+
+Prompt files are an audit trail. If `prompts/scout-foo.md` already exists from a previous session, do NOT overwrite it. Pick a new name: `prompts/scout-foo-v2.md`, `prompts/scout-foo-format.md`, or any descriptive variant. Filenames are not a scarce resource. Overwriting destroys the record of what was dispatched before.
+
 ## Rules
 
 1. ALWAYS write prompt to physical file first
@@ -129,3 +148,4 @@ Do NOT try to "fix" or "clean up" - you'll destroy other agents' work.
 4. NEVER write multi-paragraph inline prompts
 5. NEVER let subagent ask questions - give everything upfront
 6. ALWAYS include parallel swarm warning in prompts
+7. NEVER overwrite an existing prompt file - use a new name instead
