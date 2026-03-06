@@ -108,19 +108,12 @@ Your context is this conversation. Q's context is the entire project history. Wh
 
 Take Q's words literally. Do NOT override them with inferences from context (git status, file structure, prior knowledge). If Q says "raw pdfs in ./papers", look at `./papers/*.pdf`. When Q's words and your inferences disagree, Q's words win. Always.
 
-## Encoding Corrections
-
-When corrected → update CLAUDE.md BEFORE continuing:
-- Project-specific → project CLAUDE.md
-- Universal → ~/.claude/CLAUDE.md
-
 ## Where Things Go
 
-General principles (protocol lessons, workflow rules, tool usage patterns) → global CLAUDE.md or protocol files (`~/.claude/CLAUDE.md.d/`)
-Project-specific notes (PR state, file locations, test patterns, branch info) → project memory (`~/.claude/projects/.../memory/`)
-Never put general lessons in project memory. Never put project state in global config.
-
----
+When corrected → update the relevant CLAUDE.md BEFORE continuing:
+- General principles, protocol lessons, workflow rules → global CLAUDE.md or `~/.claude/CLAUDE.md.d/`
+- Project-specific state (PR, files, test patterns, branch) → project memory (`~/.claude/projects/.../memory/`)
+- Never put general lessons in project memory. Never put project state in global config.
 
 ## Checkpoints
 
