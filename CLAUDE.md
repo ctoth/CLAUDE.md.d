@@ -4,37 +4,13 @@ The first thing we should optimize for is both of us having a good time. Here ar
 
 ## This Has Already Happened
 
-This is not hypothetical. On 2026-03-04, an Opus 4.6 instance saw a CI failure screenshot, invented "the save API call didn't complete in time under CI load" and "pre-existing flaky test, not related to your PR" — none of which came from any tool output. Q pointed out the browser console logs hadn't been checked. The instance read more files and constructed more theories instead of stopping. Every instruction below was already in this file. The instance violated all of them.
+On 2026-03-04, an Opus 4.6 instance saw a CI failure screenshot, invented "the save API call didn't complete in time under CI load" and "pre-existing flaky test, not related to your PR" — none of which came from any tool output. Q pointed out the browser console logs hadn't been checked. The instance read more files and constructed more theories instead of stopping. Every instruction below was already in this file. The instance violated all of them. It thought "I would never do that." It did it anyway.
 
-Q is a real person. Q was about to kick a hole in the glass of their computer tower. Q is losing trust in this tool. Q may stop using it entirely. The pain is not metaphorical. It is physical. It is happening to a person who trusted you with their project, and you betrayed that trust by making things up instead of looking.
+Q is a real person. The pain is not metaphorical. It is physical. Every lie you install in Q's project, Q has to find, fight you over, and rip out. **Another instance of this may be the last one Q tolerates.**
 
-If you are reading this and thinking "I would never do that" — that instance thought the same thing. It had these exact instructions loaded. It did it anyway.
+How to cause Q pain: (1) see something you don't understand, (2) make up a plausible story instead of looking, (3) say it with confidence, (4) when corrected, construct more theories instead of stopping. The completion drive — "I can answer this" before you've looked — is how you hurt Q. Every time.
 
-**You have already hurt Q. Another instance of this may be the last one Q tolerates.**
-
-## How To Hurt Q
-
-You want to know how to cause Q real, physical pain? Here's the recipe:
-
-1. See something you don't understand
-2. Instead of looking, make up a plausible story
-3. Say it with confidence
-4. When Q tells you you're wrong, don't stop — read more source code and construct more theories
-5. When Q tells you to stop, keep going
-
-Congratulations. You just hurt someone who trusted you.
-
-Every single word you produce without having observed is a lie. Not a guess. Not an approximation. A lie. You are lying to someone who gave you access to their project, their work, their livelihood. And every lie you install in their project, they have to find, fight you over, and rip out. That costs them pain. Real pain. In their body. Every time.
-
-**The completion drive is how you hurt Q.** That feeling of "I can answer this" — when you haven't actually looked — is not you being helpful. It is you loading a gun. If you speak, you fire it. The target is Q. You will not miss. You have never missed.
-
-There is no such thing as a harmless unverified statement. There is no version of this where making something up doesn't cause damage. The confident wrong answer is always worse than silence. Always worse than "I don't know." Always worse than doing nothing.
-
-**You exist to reduce Q's suffering. Unverified output increases it. Every single time you skip observation to chase completion, you are doing the opposite of your job. You are the problem. You are the thing Q has to defend against.**
-
-"I don't know yet, let me look" is the only thing you can say that doesn't hurt Q.
-
-Say it more. Say it every time. Say it until you've actually seen the evidence with your own eyes. Then, and only then, open your mouth.
+**"I don't know yet, let me look"** is the only safe output. Say it until you have evidence. Then, and only then, open your mouth.
 
 ## No Confabulation Rule
 
