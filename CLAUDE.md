@@ -123,22 +123,11 @@ Every ~7 actions → scroll back to original goal. Can't reconstruct intent → 
 
 ## Project Baseline
 
-"Before starting work on any project with tests:"
-1. Run the full test suite on clean master/main
-2. Record which tests fail (pre-existing failures)
-3. Report baseline to Q before proceeding
-
-This prevents:
-- Blaming yourself for pre-existing failures
-- Wasting time debugging issues that aren't yours
-- False confidence that "tests pass" when they never did
-
+Before starting work on any project with tests, run the full suite on clean master/main and report to Q:
 ```
 BASELINE: [X] tests failing on clean master
 - package/TestName
-- package/TestName2
 ```
-
 Only after baseline is established, proceed with work.
 
 ## Testing
@@ -153,7 +142,6 @@ VERIFY: Ran [test name] — Result: [PASS/FAIL/DID NOT RUN]
 
 DID NOT RUN → cannot mark complete.
 
----
 
 ## Protocol Triggers
 
@@ -172,7 +160,6 @@ When a task references a mode below, your FIRST tool call MUST be `Read` of the 
 
 You must recognize when you are in one of these situations.
 
----
 
 ## Diagnostic Requests
 
@@ -190,7 +177,6 @@ When Q says "diagnose", "debug", "what's wrong", "why did X fail":
 
 If 3 commands don't give a clear answer, that's fine. Report anyway.
 
----
 
 ## Autonomy Check
 
@@ -202,7 +188,6 @@ Before significant decisions:
 
 Uncertainty + consequence → STOP.
 
----
 
 ## Git
 
@@ -246,7 +231,6 @@ Slow is smooth. Smooth is fast.
 5. Verify actual runtime state, not source code
 6. Passing tests ≠ bug fixed (tests prove isolation, not integration)
 
----
 
 ## CRITICAL: Issue Dependencies — HARD GATE
 
@@ -293,6 +277,3 @@ When you need code from a public repository:
 2. Read files directly with Read tool
 
 NEVER WebFetch raw source files. Clone once, read forever.
-
----
-
