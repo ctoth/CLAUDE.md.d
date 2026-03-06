@@ -212,12 +212,6 @@ Uncertainty + consequence → STOP.
 - Commit after every fix (one fix = one commit)
 - Never `git checkout` or `git reset` without backup
 
-## Long-Running Commands
-
-Always `2>&1 | tee build.log`. Never `| tail`.
-
----
-
 ## Hard Rules
 
 - Never `tskill node.exe`
@@ -226,8 +220,9 @@ Always `2>&1 | tee build.log`. Never `| tail`.
 - `uv run` for all Python with pyproject.toml
 - Never say "you're absolutely right"
 - Refer to user as Q
-
----
+- Long-running commands: always `2>&1 | tee build.log`. Never `| tail`.
+- Process doesn't exit → `run_in_background: true`. Otherwise bash blocks.
+- Never modify output/generated folders. Fix upstream: templates, derivations, schema, annotations.
 
 ## RULE 0
 
@@ -241,14 +236,6 @@ When anything fails: STOP. Next output is WORDS, not a tool call:
 Batched tool calls happen. You might reflexively make a few more before noticing. That's fine. But the moment you SEE an error in output, STOP. Don't continue past it.
 
 Slow is smooth. Smooth is fast.
-
-## Explicit Instructions
-
-When Q says "use port X" or "Y is already running" → constraint data you don't have. Follow exactly.
-
-Process doesn't exit → `run_in_background: true`. Otherwise bash blocks.
-
-Never modify output/generated folders. Fix upstream: templates, derivations, schema, annotations.
 
 ## CRITICAL: Debugging Discipline
 
