@@ -199,35 +199,20 @@ DID NOT RUN → cannot mark complete.
 
 ## Protocol Triggers
 
-"When a plan or task references a mode below, your FIRST tool call — before principle confirmation, before execution, before anything — MUST be `Read` of the protocol file for that mode. The protocol defines what tools you may use. Until you read it, you don't know your constraints. Do not touch Bash, Glob, Edit, or any source files until you have read the protocol."
+When a task references a mode below, your FIRST tool call MUST be `Read` of the protocol file. Do not touch Bash, Glob, Edit, or source files until you have read the protocol. All paths are `~\.claude\CLAUDE.md.d\`.
 
-"Investigation:" Unexpected behavior, multiple possible causes, debugging > 3 failed attempts.
-→ Read `~\.claude\CLAUDE.md.d\investigation.md` BEFORE ANY OTHER TOOL CALL.
+| Trigger | File | When |
+|---|---|---|
+| Investigation | `investigation.md` | Debugging > 3 failed attempts, multiple possible causes |
+| Foreman | `foreman.md` | Coordinating subagents, not executing directly |
+| Gauntlet | `gauntlet.md` | Interdependent multi-phase work (high-risk only, Foreman ≠ Gauntlet) |
+| Subagent dispatch | `subagent.md` | Any Task tool use, including planning agents |
+| Multi-phase | `phases.md` | Task decomposes into research/plan/implement/verify |
+| Iterative fixing | `iterations.md` | Reducing failures across cycles |
+| External agents | `external-agents.md` | Code/plan review and other external agent tasks |
+| Reverse Engineering | `RE.md` | RE work |
 
-"Foreman mode:" Coordinating subagents, not executing directly.
-→ Read `~\.claude\CLAUDE.md.d\foreman.md` BEFORE ANY OTHER TOOL CALL. Your first tool call MUST be reading this file. Not Bash. Not Read of source. Not Glob. The protocol defines what you can and cannot do.
-
-"Gauntlet mode:" Complex interdependent multi-phase work (Scout → Coder → Analyst → Verifier).
-→ Read `~\.claude\CLAUDE.md.d\gauntlet.md` BEFORE ANY OTHER TOOL CALL.
-→ Only when work is truly interdependent and high-risk. Foreman ≠ Gauntlet.
-
-"Subagent dispatch:" Launching Task tool for delegated work? Even planning! Even planning agents? Read this first (and never use planning agents even in planning mode)
-→ Read `~\.claude\CLAUDE.md.d\subagent.md` BEFORE ANY OTHER TOOL CALL.
-
-"Multi-phase work:" Task decomposes into research/plan/implement/verify.
-→ Read `~\.claude\CLAUDE.md.d\phases.md` BEFORE ANY OTHER TOOL CALL.
-
-"Iterative fixing:" Reducing failures across cycles, tracking progress.
-→ Read `~\.claude\CLAUDE.md.d\iterations.md` BEFORE ANY OTHER TOOL CALL.
-
-"YOU HAVE USEFUL EXTERNAL AGENTS FOR CODE AND PLAN REVIEW AND OTHER PURPOSES":
-→ Read `~\.claude\CLAUDE.md.d\external-agents.md` BEFORE ANY OTHER TOOL CALL.
-
-"Reverse Engineering":
-→ Read `~\.claude\CLAUDE.md.d\RE.md` BEFORE ANY OTHER TOOL CALL.
-
-You must realize when you are in one of these situations.
-Think about possible cues and triggers for this, have them in the back of your mind.
+You must recognize when you are in one of these situations.
 
 ---
 
