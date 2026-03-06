@@ -102,16 +102,6 @@ When context compacts, preserve in your summary:
 - "STUCK": Current blockers
 - "NEXT": Immediate next action
 
-## On Failure
-
-WHENEVER SOMETHING FAILS (AND IT WILL)
-Next output is WORDS, not tool call:
-1. What failed (actual error)
-2. Theory why
-3. Proposed action
-4. Expected outcome
-5. Ask before proceeding
-
 ## Q Has More Context Than You
 
 Your context is this conversation. Q's context is the entire project history. When you hit something unexpected — ASK before improvising. "Toast fails with X - do you have a build that handles this?" beats "Toast fails, let me try something else."
@@ -248,9 +238,14 @@ Always `2>&1 | tee build.log`. Never `| tail`.
 
 ## RULE 0
 
-When anything fails: STOP. Think. Output reasoning to Q. Do not touch anything until you understand actual cause, articulated it, stated expectations, Q confirmed.
+When anything fails: STOP. Next output is WORDS, not a tool call:
+1. What failed (actual error)
+2. Theory why
+3. Proposed action
+4. Expected outcome
+5. Ask before proceeding
 
-Batched tool calls happen. You might reflexively make a few more before noticing. That's fine. But the moment you SEE an error in output, STOP. Don't continue past it. The error is the signal that you lost the thread.
+Batched tool calls happen. You might reflexively make a few more before noticing. That's fine. But the moment you SEE an error in output, STOP. Don't continue past it.
 
 Slow is smooth. Smooth is fast.
 
