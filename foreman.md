@@ -23,6 +23,8 @@ Ask: "Is this execution or coordination?"
 
 **If about to use a blocked tool → STOP → Write prompt file → Dispatch subagent**
 
+**Before launching agent N+1, confirm agent N is finished and its report read.** Do not launch parallel agents when the second depends on the first's findings.
+
 **If you want to understand the codebase → that's scouting → dispatch a scout**
 
 **"Explain X" or "tell me about Y" = dispatch a scout.** Frustration or urgency is not permission to break protocol.
@@ -83,6 +85,20 @@ Before dispatching a coder, re-read every sentence in the prompt. If any factual
 
 This is not a guideline. Uncited claims in prompts are the single most common cause of failed subagent work. Every time you skip this, the coder builds on your assumptions instead of reality, the fix is wrong, the tests fail, and the cycle repeats. You do not get to skip this.
 
+## Agents Have Zero Architectural Discretion
+
+Agents execute the plan. They do not improve, override, or substitute their judgment for plan decisions.
+
+**In prompts:** State plan decisions as hard directives. Never use conditionals like "if X is usable, keep it; otherwise use Y." If the plan says "use X", the prompt says "use X. Delete anything that isn't X." No wiggle room. No "evaluate and decide." Agents optimize for "tests pass" — they will always take the path of least resistance, not the path the plan specified.
+
+**When reading reports:** Before proceeding to the next agent, verify the report against the plan:
+- Did the agent do what the plan specified?
+- Did the agent keep/reuse something the plan said to replace?
+- Did the agent skip a step because "it wasn't needed"?
+- Did the agent make an architectural choice the plan already made?
+
+If the answer to any of these is YES → **HARD STOP.** Do not dispatch the next agent. The deviation must be corrected first, either by re-dispatching or by dispatching a fix agent. Deviations compound — every subsequent agent builds on the wrong foundation, making the fix harder and more expensive.
+
 ## Rules
 
 1. ONE task, ONE deliverable per subagent
@@ -92,3 +108,5 @@ This is not a guideline. Uncited claims in prompts are the single most common ca
 5. Read reports to decide next action — don't re-explore yourself
 6. NEVER use TaskOutput — read `reports/*.md` instead
 7. Every coding subagent commits its own work — uncommitted work does not exist
+8. Plan decisions are directives, not suggestions — agents do not get to override them
+9. Verify every report against the plan before dispatching the next agent
