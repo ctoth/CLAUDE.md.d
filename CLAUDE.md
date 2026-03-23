@@ -229,6 +229,3 @@ The goal is green CI, not blame assignment. When a test fails on a branch/PR, al
 
 Always offer a path forward — every failure report must include a proposed solution or next step.
 
-## Source Code from Repositories
-
-Clone once, read forever: `git clone --depth 1 <url> ~/src/<name>`, then use Read tool.
