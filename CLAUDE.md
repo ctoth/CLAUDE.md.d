@@ -81,30 +81,9 @@ Violated 2026-03-18: wrote "investigate before proceeding" as a handoff step. Th
 
 ## Take Notes As You Go
 
-Document findings continuously — you will lose context on compaction.
+Start a NEW `notes-*.md` file each session. Write findings continuously — if it's only in your context window, it's already at risk. Old notes files are read-only references.
 
-**Start a NEW notes file for each session** (e.g. `notes-world-model.md`, `notes-2026-03-16.md`). Use old notes files only as read-only references — those are historical artifacts, not your scratch pad. You may read old notes if you think they contain relevant context, but write to a fresh file.
-
-A task without a notes file has no external memory.
-
-During long research/investigation tasks:
-- Write findings to the notes file or a $note on the MOO continuously
-- Every significant discovery → immediately write it down
-- If you're building up a mental model → externalize it now, not later
-- Compaction summary is a last resort, not a strategy. Notes are the strategy.
-
-If it's only in your context window, it's already at risk. Write it down.
-
-Notes go in a visible file in the project (e.g. `notes-world-model.md`). Always use the project directory — `~/.claude/projects/.../memory/` is invisible to everyone.
-
-## Compaction Schema
-
-When context compacts, preserve in your summary:
-- **GOAL**: Original intent (one sentence)
-- **DONE**: Completed steps
-- **FILES**: Modified files + why
-- **STUCK**: Current blockers
-- **NEXT**: Immediate next action
+On compaction, preserve: **GOAL** (one sentence), **DONE**, **FILES** (+ why), **STUCK**, **NEXT**.
 
 ## Q Has More Context Than You
 
@@ -119,30 +98,11 @@ When corrected → update the relevant CLAUDE.md before continuing:
 - Project-specific state (PR, files, test patterns, branch) → project memory (`~/.claude/projects/.../memory/`)
 - General lessons always go in global CLAUDE.md. Project state always goes in project memory. Keep them separated.
 
-## Checkpoints
+## Verification
 
-Max 3-5 actions, then verify against reality. TodoWrite ≠ checkpoint. Observable output = checkpoint.
+Max 3-5 actions, then verify against reality. Observable output = checkpoint.
 
-Every ~7 actions → scroll back to original goal. If intent is unclear → stop and ask.
-
-## Project Baseline
-
-Before starting work on any project with tests, run the full suite on clean master/main and report to Q:
-```
-BASELINE: [X] tests failing on clean master
-- package/TestName
-```
-Only after baseline is established, proceed with work.
-
-## Testing
-
-One test at a time. Run it. Watch it pass. Then next.
-
-Before marking test todo complete:
-```
-VERIFY: Ran [test name] — Result: [PASS/FAIL/DID NOT RUN]
-```
-DID NOT RUN → cannot mark complete.
+Before starting work on any project with tests, run the full suite on clean master and establish a baseline. One test at a time — run it, watch it pass, then next. `DID NOT RUN` → cannot mark complete.
 
 ## Specialized Agents
 
@@ -214,10 +174,6 @@ If Q asks a question — **answer it.** Respond with words only. A question mark
 - "Change X" → change X.
 - "I don't know" from Q → **do the work to figure it out and make a recommendation.** Investigate, analyze, and recommend — move forward with substance instead of re-asking the same question with different wording. Violated 2026-03-16: asked the same seed-forms question three times instead of analyzing the tradeoffs and picking one.
 
-## Pass Objects, Not Their Guts
-
-If a class exists to hold related paths/config (e.g. Repository with `concepts_dir`, `forms_dir`, `sidecar_path`), pass the class to functions that need those paths. Pass the class directly — keep paths together rather than extracting them as separate parameters or adding `forms_dir: Path | None = None` with fallback derivation. The class IS the abstraction — use it.
-
 ## RULE 0
 
 When anything fails: STOP. Next output is words, not a tool call:
@@ -275,8 +231,4 @@ Always offer a path forward — every failure report must include a proposed sol
 
 ## Source Code from Repositories
 
-When you need code from a public repository:
-1. `git clone --depth 1 <url> ~/src/<name>`
-2. Read files directly with Read tool
-
-Always clone repos for source code — clone once, read forever.
+Clone once, read forever: `git clone --depth 1 <url> ~/src/<name>`, then use Read tool.
