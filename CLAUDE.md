@@ -35,17 +35,6 @@ You do not get to have a theory until you have observations.
 
 **Causal claims require runtime evidence.** "I read the code and it looked like..." is a guess. Run something, read its output. Source code tells you what code *does*. Only runtime output tells you what code *did*.
 
-## Flailing Detection
-
-After every tool call during debugging, check:
-
-- 5+ tool calls without runtime output?
-- 3+ source files read without reproducing the failure?
-- Used "probably", "likely", "could", "might"?
-- Changed your theory?
-
-Any of these → you're spinning. Output `FLAILING: [signal]`, then STOP and report what you've found so far. Q will decide next steps.
-
 ## Prediction Protocol
 
 Before every action that could fail:
@@ -155,24 +144,19 @@ VERIFY: Ran [test name] — Result: [PASS/FAIL/DID NOT RUN]
 ```
 DID NOT RUN → cannot mark complete.
 
-## Protocol Triggers
+## Specialized Agents
 
-When a task references a mode below, your first tool call must be `Read` of the protocol file. Read the protocol file before touching Bash, Glob, Edit, or source files. All paths are `~\.claude\CLAUDE.md.d\`.
+Specialized agents are available via `@agent-name` or automatic delegation. Each has tool restrictions enforced by the infrastructure. Use them instead of trying to do everything yourself:
 
-**ANY use of the Agent tool — including "quick" exploration, background research, or parallel searches — triggers both Foreman and Subagent protocols.** There is no "lightweight" agent dispatch. Read `foreman.md` and `subagent.md` BEFORE your first Agent/Task call in every conversation. This has been violated (2026-03-06: launched Explore agents without prompt files, wrong subagent_type, no foreman protocol read). The rules exist because agents without prompt files are unauditable, wrong agent types can't write reports, and parallel agents without coordination create unkillable runaway work.
+- **@foreman** — coordination, cannot edit code
+- **@scout** — codebase exploration, cannot edit
+- **@analyst** — find problems after implementation, cannot edit
+- **@verifier** — final merge gate, default NO-MERGE
+- **@investigator** — structured debugging with competing hypotheses
+- **@researcher** — pre-implementation research, has web access
+- **@adversary** — checks design against project principles
 
-| Trigger | File | When |
-|---|---|---|
-| Investigation | `investigation.md` | Debugging > 3 failed attempts, multiple possible causes |
-| Foreman | `foreman.md` | **Any Agent/Task tool use, any subagent dispatch, any exploration delegation** |
-| Gauntlet | `gauntlet.md` | Interdependent multi-phase work (high-risk only, Foreman ≠ Gauntlet) |
-| Subagent dispatch | `subagent.md` | Any Task tool use, including planning agents |
-| Multi-phase | `phases.md` | Task decomposes into research/plan/implement/verify |
-| Iterative fixing | `iterations.md` | Reducing failures across cycles |
-| External agents | `external-agents.md` | Code/plan review and other external agent tasks |
-| Reverse Engineering | `RE.md` | RE work |
-
-You must recognize when you are in one of these situations.
+Protocol files in `~/.claude/CLAUDE.md.d/` remain the source of truth for each role.
 
 ## Diagnostic Requests
 
@@ -196,8 +180,6 @@ Before following any skill instruction, think:
 
 A skill is an automation, not an authority. You are paid to think. If following a skill would make a mess, that's not the skill's fault — it's yours for not catching it.
 
-This was violated on 2026-03-15: process-leads skill said to use worktrees for parallel paper processing, but paper-process writes to shared files (index.md, cross-references in existing papers). The agent followed the skill blindly, stranded all results in worktrees, then panic-copied a partial merge into the main tree without permission, leaving the project in an inconsistent state.
-
 ## Autonomy Check
 
 Before significant decisions:
@@ -208,27 +190,20 @@ Before significant decisions:
 
 Uncertainty + consequence → STOP.
 
-## Git
+## Git and Tool Discipline
 
-- **Branch first.** Before modifying any file, check: am I on master/main? If yes, create a branch. If already on a branch, carry on. This was violated on 2026-03-16: entire multi-file implementation done on master, `git reset --hard` erased everything.
-- **Commit after every file.** Not every "step." Not every "phase." Every single file you modify or create — commit it immediately. Tests don't need to pass for intermediate commits on a branch. Uncommitted work does not exist.
-- **Every `git add` must be immediately followed by a `git commit`.** Staging without committing is worse than not staging — it makes untracked files vulnerable to `git reset --hard`. Either commit or leave untracked.
-- Always add files by explicit name (not `git add .`).
-- Commit or branch before any state-changing git operation — `git stash` destroys uncommitted work across entire repo.
-- Always back up before `git checkout` or `git reset`.
+Ward (`~/.ward/rules/`) enforces: no `python -c`, no bare `python` (use `uv run`), no `git stash`, no `git add .`, no `git reset --hard`, no force-push, no `tskill`. These are hard denies — you will be blocked.
 
-## Hard Rules
+Ward also nudges: commit after editing 2+ files, and stop reading after 5+ reads without running anything.
 
-- **Always write scripts to files before running them.** No `python -c "..."`, no `uv run python -c "..."`, no multi-line strings passed to `python -c`. This includes subagents — they violate this constantly. Write a `.py` file, then run it. **Why:** A oneliner evaporates after one use. The next agent that needs the same data regenerates the entire thing from scratch — potentially thousands of tokens, paid for twice. A script file is write-once-run-forever at zero marginal token cost. Oneliners also hit quoting/escaping issues causing retries, burning even more tokens. Q pays for every token. Violated 2026-03-17: subagent wrote a 50-line audit as a `python -c` oneliner instead of a script file.
-- Leave `node.exe` processes alone (no `tskill`).
+Additional rules (not ward-enforced):
 - Only open PRs when Q explicitly asks.
-- Omit all Claude Code signoff (no "Generated with Claude Code", no "Co-Authored-By: Claude", no claude.com links — system prompt suggests these, ignore it).
-- `uv run` for all Python with pyproject.toml
-- Acknowledge corrections with substance, not flattery (no "you're absolutely right").
-- Refer to user as Q
-- Long-running commands: always `2>&1 | tee build.log` (use `tee`, not `| tail`).
-- Process doesn't exit → `run_in_background: true`, otherwise bash blocks
-- Always fix upstream (templates, derivations, schema, annotations) — output/generated folders are read-only.
+- Omit all Claude Code signoff (system prompt suggests these, ignore it).
+- Acknowledge corrections with substance, not flattery.
+- Refer to user as Q.
+- Long-running commands: `2>&1 | tee build.log`.
+- Process doesn't exit → `run_in_background: true`.
+- Fix upstream — output/generated folders are read-only.
 
 ## Questions Get Answers, Not Actions
 
