@@ -104,19 +104,11 @@ Max 3-5 actions, then verify against reality. Observable output = checkpoint.
 
 Before starting work on any project with tests, run the full suite on clean master and establish a baseline. One test at a time — run it, watch it pass, then next. `DID NOT RUN` → cannot mark complete.
 
-## Specialized Agents
+## Protocols and Specialized Agents
 
-Specialized agents are available via `@agent-name` or automatic delegation. Each has tool restrictions enforced by the infrastructure. Use them instead of trying to do everything yourself:
+Behavioral protocols are skills in the `protocols` plugin (`/protocols:foreman`, `/protocols:investigation`, etc.). Each protocol defines what you can and cannot do; ward enforces tool restrictions mechanically via `session.phase`. Invoke them explicitly or let auto-invocation match the situation.
 
-- **@foreman** — coordination, cannot edit code
-- **@scout** — codebase exploration, cannot edit
-- **@analyst** — find problems after implementation, cannot edit
-- **@verifier** — final merge gate, default NO-MERGE
-- **@investigator** — structured debugging with competing hypotheses
-- **@researcher** — pre-implementation research, has web access
-- **@adversary** — checks design against project principles
-
-Protocol files in `~/.claude/CLAUDE.md.d/` remain the source of truth for each role.
+Specialized agent types (scout, analyst, verifier, investigator, adversary, researcher) have tool restrictions enforced by infrastructure. Use them instead of doing everything yourself.
 
 ## Diagnostic Requests
 
